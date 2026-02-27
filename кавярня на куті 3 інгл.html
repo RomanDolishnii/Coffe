@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Кав'ярня «На куті»</title>
+  <!-- Google Fonts: Montserrat for headings, Jost for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN (for demo; in production, use PostCSS build) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Jost', sans-serif;
+      background: linear-gradient(135deg,#f9eee8 0%,#fff7f2 100%);
+      min-height: 100vh;
+    }
+    .font-montserrat { font-family: 'Montserrat',sans-serif !important; }
+    /* Glassmorphism */
+    .glass-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.32);
+      border-radius: 1.25rem;
+      border: 1.3px solid rgba(255,255,255,0.30);
+      box-shadow: 0 8px 24px rgba(70,48,31,0.09);
+    }
+    /* Menu hover effect */
+    .menu-item:hover {
+      background: rgba(255,177,132,0.09);
+      box-shadow: 0 1px 7px 0 #fde3ca4a;
+      transform: translateY(-2px) scale(1.035);
+      transition: all .22s cubic-bezier(.39,1.67,.55,.87);
+    }
+    /* Menu tabs */
+    .menu-tab.active {
+      background: #ffb18422;
+      color: #322621;
+      font-weight: 700;
+      border-bottom:2.5px solid #ffb184;
+    }
+    /* Social Icons Hover */
+    .social-icon:hover {
+      filter: brightness(1.12) drop-shadow(0 0 4px #e0bfae53);
+      transform: scale(1.1);
+      transition: all .14s;
+    }
+    /* Loyalty Stamp Card */
+    .loyalty-stamp {
+      display:inline-block;
+      border-radius: 999px;
+      border: 2px solid #ffb184;
+      width: 28px;
+      height: 28px;
+      background: #fff7f2cc;
+      margin: 0 2px;
+      color: #b1823c;
+      font-weight: bold;
+      font-size: 1em;
+      line-height: 26px;
+      text-align: center;
+      box-shadow: 0 1px 4px 0 #f3cba233;
+      opacity: 0.92;
+      transition:.14s;
+    }
+    .loyalty-stamp.filled {
+      background: #fae2d1;
+      color: #faac63;
+      border-color: #faac63;
+      font-size: 1.13em;
+    }
+  </style>
+</head>
+<body class="text-[#322621] scroll-smooth">
+
+  <!-- ===== Sticky Navbar ===== -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-[#322621]/85 text-[#e0bfae] backdrop-blur-md shadow-md px-3 sm:px-8 py-3">
+    <nav class="flex justify-between items-center max-w-5xl mx-auto">
+      <div class="flex items-center gap-8">
+        <a href="#hero" class="text-xl font-extrabold font-montserrat text-[#ffb184] tracking-wide rounded p-1 hover:text-[#ffd9dd] transition-all">На куті</a>
+        <a href="#menu" class="hidden sm:inline hover:text-[#ffe9cf] transition-all px-2">Меню</a>
+        <a href="#location" class="hidden sm:inline hover:text-[#ffe9cf] transition-all px-2">Розташування</a>
+        <a href="#price" class="hidden sm:inline hover:text-[#ffe9cf] transition-all px-2">Прайс</a>
+        <a href="#loyalty" class="hidden sm:inline hover:text-[#ffe9cf] transition-all px-2">Програма лояльності</a>
+      </div>
+      <button id="auth-btn" class="bg-[#ffb184] text-[#322621] px-4 py-2 rounded-lg font-bold hover:bg-[#ffe2bd] transition-all shadow drop-shadow-md">
+        Увійти / Зареєструватися
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <section id="hero" class="pt-32 pb-16 px-5 flex flex-col items-center text-center bg-gradient-to-br from-[#6b443c]/40 via-[#ffe6d1]/70 to-[#d8b9a3]/80">
+    <div class="w-full max-w-3xl mb-8 aspect-[3/1.2] rounded-3xl overflow-hidden shadow-xl glass-card flex justify-center items-center">
+      <!-- Replace this with a real photo -->
+      <img src="https://placehold.co/800x320?text=Фото+кута+кав'ярні" alt="Кут кав'ярні" class="object-cover w-full h-full" />
+    </div>
+    <h1 class="font-montserrat font-bold text-3xl md:text-5xl text-[#322621] mb-5 drop-shadow-lg">
+      Твій улюблений кут<br />для кави та думок
+    </h1>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-2 hero-cta">
+      <a href="#menu" class="bg-[#ffb184] text-[#322621] px-6 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[#ffe6d1] transition-all">
+        Переглянути меню
+      </a>
+      <a href="#location" class="border border-[#ffb184] text-[#322621] px-6 py-3 rounded-full font-semibold text-lg hover:bg-[#ffc79a1a] transition-all">
+        Знайти нас
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Menu & Price Tabs ===== -->
+  <section id="menu" class="pt-3 pb-10 px-3 max-w-5xl mx-auto" style="scroll-margin-top:90px">
+    <h2 class="text-2xl sm:text-3xl font-montserrat font-extrabold mb-6 text-[#6b443c]">Меню</h2>
+    <div class="flex gap-2 sm:gap-4 mb-6 flex-wrap">
+      <button class="menu-tab active px-4 py-2 rounded-2xl text-md hover:bg-[#fff7f2] transition" data-tab="coffee">Кава</button>
+      <button class="menu-tab px-4 py-2 rounded-2xl text-md hover:bg-[#fff7f2] transition" data-tab="tea">Чай</button>
+      <button class="menu-tab px-4 py-2 rounded-2xl text-md hover:bg-[#fff7f2] transition" data-tab="desserts">Десерти</button>
+      <button class="menu-tab px-4 py-2 rounded-2xl text-md hover:bg-[#fff7f2] transition" data-tab="breakfasts">Сніданки</button>
+    </div>
+    <!-- Menu grid -->
+    <div id="menu-content" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5">
+      <!-- JS-Populated -->
+    </div>
+  </section>
+
+  <!-- ===== Loyalty Program Section ===== -->
+  <section id="loyalty" class="pt-3 pb-16 px-3" style="scroll-margin-top:70px">
+    <div class="max-w-xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-montserrat font-extrabold mb-6 text-[#6b443c]">Програма лояльності</h2>
+      <div id="loyalty-card" class="p-6 glass-card shadow-lg">
+        <div id="loyalty-form">
+          <label for="loyalty-name" class="block mb-2 font-semibold text-[#a58c7a]">Введіть Ваше ім'я, щоб отримати картку постійного гостя:</label>
+          <form class="flex flex-col sm:flex-row gap-3" autocomplete="off">
+            <input type="text" id="loyalty-name" name="name" maxlength="24" required
+              placeholder="Ваше ім'я"
+              class="px-4 py-2 rounded border border-[#e0bfae] focus:outline-none focus:ring-2 focus:ring-[#ffb184] w-full sm:w-auto" />
+            <button type="submit" class="bg-[#ffb184] text-[#322621] px-5 py-2 rounded-lg font-bold hover:bg-[#ffe2bd] shadow transition-all">
+              Отримати картку
+            </button>
+          </form>
+        </div>
+        <div id="loyalty-user" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Location & Contacts ===== -->
+  <section id="location" class="pt-3 pb-14 px-3 bg-gradient-to-t from-[#322621]/5 to-transparent" style="scroll-margin-top:90px">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-7">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-montserrat font-extrabold mb-6 text-[#6b443c]">Де ми знаходимося</h2>
+        <div class="rounded-xl overflow-hidden border border-[#a58c7a]/20 mb-4 shadow glass-card">
+          <!-- Placeholder for Google Maps iframe. Insert your API key as needed. -->
+          <iframe
+            title="Google Map"
+            width="100%" height="260"
+            loading="lazy"
+            style="border:0;min-width:220px"
+            src="https://www.google.com/maps/embed/v1/place?q=Coffee+Shop,+Kyiv&key=GOOGLE_MAPS_API_KEY_PLACEHOLDER"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <ul class="mb-3 text-[#7e6a5c] font-medium">
+          <li>Адреса: <span class="font-semibold">вул. Центральна, 15, Київ</span></li>
+          <li>Телефон: <a class="underline hover:text-[#ffb184]" href="tel:+380971234567">+38 (097) 123-45-67</a></li>
+          <li>Графік: <span>08:00 — 21:00, щодня</span></li>
+        </ul>
+        <div class="flex gap-3 pt-2">
+          <a href="#" target="_blank" class="social-icon"><img alt="Instagram" class="w-7 h-7" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" /></a>
+          <a href="#" target="_blank" class="social-icon"><img alt="Facebook" class="w-7 h-7" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" /></a>
+          <a href="#" target="_blank" class="social-icon"><img alt="Telegram" class="w-7 h-7" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" /></a>
+        </div>
+      </div>
+      <div class="flex flex-col items-start justify-start mt-6 md:mt-0">
+        <div class="bg-white/30 glass-card p-6 rounded-2xl border border-[#e0bfae]/40 mb-2 max-w-xs shadow">
+          <div class="text-[#322621] font-semibold mb-1">Маєте питання?</div>
+          <div class="text-[#7e6a5c] mb-2">Пишіть нам у соціальних мережах або телефонуйте за номером вище.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-6 text-center text-[#a58c7a] bg-gradient-to-t from-[#322621]/90 to-transparent select-none font-montserrat">
+    &copy; 2024 Кав'ярня «На куті» • Всі права захищені
+  </footer>
+
+  <!-- ========= SCRIPTS ========= -->
+  <script>
+    // Menu Data
+    const MENU = {
+      coffee: [
+        { name: "Еспресо", price: "40 грн", desc: "Насичений аромат і справжній смак кави" },
+        { name: "Капучино", price: "50 грн", desc: "Ніжна молочна піна та класичний баланс" },
+        { name: "Лате", price: "55 грн", desc: "Легка й делікатна кава з молоком" },
+        { name: "Американо", price: "35 грн", desc: "Легкий смак — ідеально для розмови" },
+        { name: "Флет-вайт", price: "60 грн", desc: "Ідеальний баланс між кавою й молоком" },
+        { name: "Раф", price: "60 грн", desc: "З вершками, ваніллю та ніжністю" }
+      ],
+      tea: [
+        { name: "Чорний чай", price: "30 грн", desc: "Класичний асам, соковитий і терпкий" },
+        { name: "Зелений чай", price: "32 грн", desc: "Свіжість і легкість для кожного дня" },
+        { name: "Трав'яний чай", price: "34 грн", desc: "Натуральний і заспокійливий після кави" },
+        { name: "Масала чай", price: "40 грн", desc: "Зі спеціями для справжнього затишку" }
+      ],
+      desserts: [
+        { name: "Чізкейк", price: "60 грн", desc: "Ніжний вершковий смак із ягідним топінгом" },
+        { name: "Морквяний торт", price: "55 грн", desc: "Пряний, з горіхами й кремом" },
+        { name: "Сирники", price: "49 грн", desc: "Домашні, подаються з варенням" },
+        { name: "Медовик", price: "58 грн", desc: "Легендарний медовий торт нашої кав'ярні" }
+      ],
+      breakfasts: [
+        { name: "Вівсянка з фруктами", price: "38 грн", desc: "Здоровий сніданок для гарного початку" },
+        { name: "Тост з авокадо", price: "46 грн", desc: "Хрусткий хліб, авокадо й спеції" },
+        { name: "Скрембл з овочами", price: "44 грн", desc: "Легко, смачно й ситно" },
+        { name: "Панкейки", price: "42 грн", desc: "Пухкі, з медом або варенням" }
+      ]
+    };
+
+    // Menu Tabs logic
+    function renderMenu(tab) {
+      const menu = MENU[tab];
+      const cont = document.getElementById('menu-content');
+      cont.innerHTML = '';
+      menu.forEach(item => {
+        let d = document.createElement('div');
+        d.className = "menu-item rounded-2xl bg-white/50 p-4 shadow-sm flex flex-col border border-[#ffe9cf]/70 hover:shadow-lg transition cursor-pointer";
+        d.innerHTML = `<div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-lg font-montserrat">${item.name}</span>
+            <span class="text-[#faac63] font-bold text-md">${item.price}</span>
+          </div>
+          <div class="text-[#a58c7a] text-sm">${item.desc}</div>`;
+        cont.appendChild(d);
+      });
+    }
+    // Tabs switching
+    document.querySelectorAll('.menu-tab').forEach(btn => {
+      btn.onclick = function() {
+        document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.tab);
+      }
+    });
+    renderMenu('coffee');
+
+    // ===== Loyalty Program (demo logic) =====
+    function renderLoyalty() {
+      const formDiv = document.getElementById('loyalty-form');
+      const userDiv = document.getElementById('loyalty-user');
+      formDiv.querySelector('form').onsubmit = function(e) {
+        e.preventDefault();
+        const name = formDiv.querySelector('input').value.trim();
+        if (!name) return;
+        formDiv.style.display = 'none';
+        userDiv.style.display = 'block';
+
+        // Demo: random stamp count (0-5), in production - set by backend
+        const stamps = Math.floor(Math.random() * 6);
+        userDiv.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:1.15em;font-weight:bold;">Вітаємо, ${name}!</span>
+            <button class="bg-white/60 border border-[#e0bfae]/70 text-[#a58c7a] px-3 py-1 rounded ml-2 hover:bg-[#f4e3d5] text-sm font-montserrat" id="loyalty-logout" title="Вийти">Вийти</button>
+          </div>
+          <div class="my-3 text-center">
+            <div id="stamps" class="flex justify-center gap-1 mb-2">
+              ${[...Array(5)].map((_,i)=>`
+                <span class="loyalty-stamp ${i<stamps?'filled':''}" title="Куплено чашок">${i<stamps?'✓':''}</span>
+              `).join('')}
+            </div>
+            <div><small style="color:#b1823c">Купіть 5 чашок — 6-та безкоштовно!</small></div>
+          </div>
+          <div class="text-center">
+            <div style="font-size:.92em;opacity:.75;margin-bottom:.45em;">Ваш QR-код:</div>
+            <img class="mx-auto" src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=loyalty_${encodeURIComponent(name)}_demo" alt="QR код" />
+          </div>
+        `;
+
+        userDiv.querySelector('#loyalty-logout').onclick = function() {
+          formDiv.style.display = 'block';
+          userDiv.style.display = 'none';
+          formDiv.querySelector('input').value = '';
+        }
+      };
+    }
+    if (document.getElementById('loyalty-form')) renderLoyalty();
+
+    // ===== Smooth Scroll Navigation =====
+    document.querySelectorAll('nav a[href^="#"], .hero-cta a, header.navbar .brand').forEach(link => {
+      link.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if (!href.startsWith('#')) return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - 76, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ===== Simulated Auth for demo =====
+    document.getElementById('auth-btn').onclick = function() {
+      document.getElementById('loyalty-form').scrollIntoView({behavior:'smooth'});
+      setTimeout(() => {
+        document.getElementById('loyalty-form').querySelector('input').focus();
+      }, 350);
+    };
+  </script>
+<!--
+    --- 
+    Design/Dev CRIBS:
+    - Google Fonts: Montserrat (headings), Jost (body text)
+    - Tailwind CSS enabled globally (use @apply in production for custom classes)
+    - For Map: Insert Google Maps API key in iframe placeholder above
+    - Glassmorphism: .glass-card
+    - Social SVGs via simple-icons CDN
+    - Menu, Loyalty, QR = modular JS blocks above
+    - All key colors reviewed for accessibility & "warmth"
+    ---
+-->
